@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poonam & Saubhagya — The Royal Engagement</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ENTER OVERLAY -->
+  <div id="enter-overlay">
+    <div class="enter-inner">
+      <div class="monogram">P<span class="amp">&</span>S</div>
+      <p class="enter-subtitle serif italic">Request the honour of your presence</p>
+      <button id="enter-btn">ENTER THE CELEBRATION</button>
+      <p class="enter-hint">Best experienced with sound on</p>
+    </div>
+  </div>
+
+  <!-- AUDIO PLAYER -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="music/Sugar (Instrumental) - Maroon 5 - Instrumental Channel (1).mp3" type="audio/mpeg">
+  </audio>
+  <button id="sound-toggle" aria-label="Toggle sound">♫</button>
+
+  <!-- 3D CANVAS -->
+  <div id="canvas-container"></div>
+  <div class="grain"></div>
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- FLOATING NAV -->
+  <nav id="floating-nav">
+    <a href="#p1">Home</a>
+    <a href="#p2">Bride</a>
+    <a href="#p3">Groom</a>
+    <a href="#p4">Details</a>
+    <a href="#p5">Games</a>
+    <a href="#p7">RSVP</a>
+  </nav>
+
+  <!-- SCROLL CONTENT -->
+  <div id="scroll-content">
+
+    <!-- P1: HERO -->
+    <section class="page hero" id="p1">
+      <div class="hero-content">
+        <p class="text-gold tracking-wide uppercase pre-title">The Royal Engagement of</p>
+        <h1 class="serif italic">Poonam <span class="amp-large">&</span> Saubhagya</h1>
+        <div class="hero-date serif">11 · July · 2026</div>
+        <p class="scroll-hint tracking-wide uppercase">Scroll to begin the journey ↓</p>
+      </div>
+    </section>
+
+    <!-- P2: BRIDE -->
+    <section class="page bride-sec" id="p2">
+      <div class="royal-card">
+        <div class="card-accent"></div>
+        <p class="text-gold tracking-wide uppercase label">The Bride</p>
+        <h2 class="serif italic">Poonam Singh</h2>
+        <p class="parent-line">Beloved daughter of<br><strong>Shri Chandra Bhan Singh</strong> & <strong>Smt. Meera Singh</strong></p>
+        <div class="divider"></div>
+        <p class="text-gold tracking-wide uppercase label">With love from</p>
+        <p class="sibling-line">Rohit Singh <span class="tag">(Elder Brother)</span></p>
+        <p class="sibling-line">Sneha Singh <span class="tag">(Sister-in-Law)</span></p>
+        <p class="sibling-line">Hardik Singh <span class="tag">(Younger Brother)</span></p>
+        <p class="sibling-line">Ditya Singh <span class="tag">(Niece)</span></p>
+      </div>
+    </section>
+
+    <!-- P3: GROOM -->
+    <section class="page groom-sec" id="p3">
+      <div class="royal-card">
+        <div class="card-accent right"></div>
+        <p class="text-gold tracking-wide uppercase label">The Groom</p>
+        <h2 class="serif italic">Saubhagya Singh</h2>
+        <p class="parent-line">Beloved son of<br><strong>Late Shri Bhupendra Singh</strong> & <strong>Smt. Sunita Singh</strong></p>
+        <div class="divider right"></div>
+        <p class="text-gold tracking-wide uppercase label">With love from</p>
+        <p class="sibling-line">Monal Singh <span class="tag">(Elder Brother)</span></p>
+        <p class="sibling-line">Manju Singh <span class="tag">(Sister-in-Law)</span></p>
+        <p class="sibling-line">Leo <span class="tag">(Kid)</span></p>
+      </div>
+    </section>
+
+    <!-- P4: EVENT DETAILS -->
+    <section class="page details-sec" id="p4">
+      <div class="royal-card wide">
+        <p class="text-gold tracking-wide uppercase label">You Are Cordially Invited</p>
+        <h2 class="serif italic" style="font-size:clamp(2.5rem,5vw,4.5rem);">The Engagement Ceremony</h2>
+        <div class="details-grid">
+          <div class="detail-block">
+            <div class="detail-icon">📅</div>
+            <p class="text-gold tracking-wide uppercase label">Date</p>
+            <p class="serif detail-value">11th July 2026</p>
+          </div>
+          <div class="detail-divider"></div>
+          <div class="detail-block">
+            <div class="detail-icon">🕛</div>
+            <p class="text-gold tracking-wide uppercase label">Time</p>
+            <p class="serif detail-value">12:00 Noon</p>
+          </div>
+          <div class="detail-divider"></div>
+          <div class="detail-block">
+            <div class="detail-icon">🏨</div>
+            <p class="text-gold tracking-wide uppercase label">Venue</p>
+            <p class="serif detail-value">Hotel Kanha Shyam</p>
+            <p class="detail-sub">Strachey Road, Civil Lines, Prayagraj</p>
+          </div>
+        </div>
+        <a href="https://www.google.com/maps/search/Hotel+Kanha+Shyam+Prayagraj" target="_blank" class="map-btn">
+          <span class="map-icon">📍</span> NAVIGATE TO VENUE
+        </a>
+      </div>
+    </section>
+
+    <!-- P5: SCRATCH CARD -->
+    <section class="page scratch-sec" id="p5">
+      <div class="scratch-wrapper">
+        <p class="text-gold tracking-wide uppercase label">A Special Blessing</p>
+        <h2 class="serif italic" style="margin-bottom:2rem;">Scratch to Reveal</h2>
+        <div class="scratch-card-container">
+          <div id="scratch-message" class="scratch-message serif italic">
+            "May your love story be written in the stars,<br>and your bond be as eternal as the cosmos.<br><br>— With all our love ❤️"
+          </div>
+          <canvas id="scratch-canvas" width="400" height="250"></canvas>
+        </div>
+        <p class="scratch-hint">Use your finger or mouse to scratch</p>
+      </div>
+    </section>
+
+    <!-- P6: RING HUNT GAME -->
+    <section class="page game-sec" id="p6">
+      <div class="game-wrapper">
+        <p class="text-gold tracking-wide uppercase label">A Little Game</p>
+        <h2 class="serif italic">Find The Matching Rings</h2>
+        <p class="game-subtitle">Flip the cards and match all pairs!</p>
+        <div id="game-board"></div>
+        <div id="game-stats">
+          <span>Moves: <strong id="move-count">0</strong></span>
+          <button id="game-reset" class="small-btn">PLAY AGAIN</button>
+        </div>
+        <div id="game-win" class="hidden">
+          <p class="serif italic" style="font-size:2rem;">You Found Them All! 💍</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- P7: RSVP -->
+    <section class="page rsvp-sec" id="p7">
+      <div class="royal-card wide">
+        <p class="text-gold tracking-wide uppercase label">Kindly Respond</p>
+        <h2 class="serif italic" style="font-size:clamp(2.5rem,5vw,4.5rem);">RSVP</h2>
+        <p class="rsvp-sub">We would be honoured by your gracious presence</p>
+        <form id="rsvp-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="rsvp-name" required placeholder="Your name">
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" id="rsvp-phone" required placeholder="+91 XXXXX XXXXX">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Number of Guests</label>
+              <input type="number" id="rsvp-guests" min="1" max="10" value="1">
+            </div>
+            <div class="form-group">
+              <label>Will you attend?</label>
+              <select id="rsvp-attend">
+                <option value="yes">Joyfully Accepting</option>
+                <option value="no">Regretfully Declining</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label>A Message for the Couple</label>
+            <textarea id="rsvp-message" rows="3" placeholder="Your blessings..."></textarea>
+          </div>
+          <button type="submit" class="rsvp-submit">SEND YOUR RESPONSE</button>
+        </form>
+        <div id="rsvp-success" class="hidden">
+          <p class="serif italic" style="font-size:1.8rem;">Thank You! 🙏</p>
+          <p>Your response has been recorded.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- P8: MEMORIES -->
+    <section class="page memories-sec" id="p8">
+      <h2 class="serif italic" style="font-size:clamp(3rem,6vw,5rem);text-shadow:0 0 30px rgba(201,168,76,0.3);">Our Memories</h2>
+      <p class="text-gold tracking-wide uppercase" style="font-size:10px;margin-top:1rem;">Drag to spin the wheel</p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-mono serif italic">P & S</div>
+      <p>Made with ❤️ by Hardik Singh</p>
+      <p class="footer-date">11 · 07 · 2026</p>
+    </footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
